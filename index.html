@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PS05 - JavaScript basics</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>PS05: JavaScript basics</h1>
+    <p class="subtitle">
+      Small experiments with variables, types, control flow, arrays and the DOM.
+      Every section has a button that prints its result below.
+    </p>
+  </header>
+
+  <main>
+
+    <section class="panel">
+      <h2>1. Variables and type conversion</h2>
+      <p>
+        <code>const</code> for values that never change, <code>let</code> for the rest.
+        Type a value and see how the browser converts it.
+      </p>
+      <div class="controls">
+        <label for="rawValue">Value</label>
+        <input type="text" id="rawValue" value="42abc">
+        <button type="button" id="btnCoercion">Convert</button>
+      </div>
+      <pre class="output" id="outCoercion" aria-live="polite">Press the button to run.</pre>
+    </section>
+
+    <section class="panel">
+      <h2>2. Nullish coalescing and optional chaining</h2>
+      <p>
+        <code>??</code> only falls back when the value is <code>null</code> or
+        <code>undefined</code>, unlike <code>||</code> which also reacts to
+        <code>0</code> and an empty string.
+      </p>
+      <div class="controls">
+        <label for="userScore">Score</label>
+        <input type="text" id="userScore" value="0">
+        <button type="button" id="btnNullish">Check</button>
+      </div>
+      <pre class="output" id="outNullish" aria-live="polite">Press the button to run.</pre>
+    </section>
+
+    <section class="panel">
+      <h2>3. Guard clauses and switch</h2>
+      <p>
+        Pick a plan. The code returns early for invalid input and uses
+        <code>switch</code> for the known cases.
+      </p>
+      <div class="controls">
+        <label for="planSelect">Plan</label>
+        <select id="planSelect">
+          <option value="free">free</option>
+          <option value="pro">pro</option>
+          <option value="team">team</option>
+          <option value="enterprise">enterprise</option>
+        </select>
+        <label for="seatsInput">Seats</label>
+        <input type="number" id="seatsInput" value="3" min="0" style="width: 90px;">
+        <button type="button" id="btnPlan">Calculate</button>
+      </div>
+      <pre class="output" id="outPlan" aria-live="polite">Press the button to run.</pre>
+    </section>
+
+    <section class="panel">
+      <h2>4. Loops and array methods</h2>
+      <p>
+        Enter a few numbers separated by commas. The code walks through them with
+        <code>for...of</code> and <code>for...in</code>, then uses
+        <code>map</code>, <code>filter</code> and <code>reduce</code>.
+      </p>
+      <div class="controls">
+        <label for="numList">Numbers</label>
+        <input type="text" id="numList" value="4, 9, 15, 2, 33, 8" style="min-width: 220px;">
+        <button type="button" id="btnArrays">Process</button>
+      </div>
+      <pre class="output" id="outArrays" aria-live="polite">Press the button to run.</pre>
+    </section>
+
+    <section class="panel">
+      <h2>5. Form validation</h2>
+      <p>
+        The form checks itself before anything is sent. Wrong fields get
+        <code>aria-invalid</code>, messages appear in a polite live region, and a
+        valid submit prints the data as JSON.
+      </p>
+
+      <form id="signupForm" novalidate>
+        <div class="field">
+          <label for="userName">Name</label>
+          <input type="text" id="userName" name="userName" autocomplete="name">
+          <span class="error" id="userNameError"></span>
+        </div>
+
+        <div class="field">
+          <label for="userEmail">Email</label>
+          <input type="email" id="userEmail" name="userEmail" autocomplete="email">
+          <span class="error" id="userEmailError"></span>
+        </div>
+
+        <div class="field">
+          <label for="userAge">Age</label>
+          <input type="number" id="userAge" name="userAge" min="16" max="99">
+          <span class="error" id="userAgeError"></span>
+        </div>
+
+        <div class="field checkbox">
+          <input type="checkbox" id="userAgree" name="userAgree">
+          <label for="userAgree">I agree to the terms</label>
+          <span class="error" id="userAgreeError"></span>
+        </div>
+
+        <div class="controls">
+          <button type="submit">Validate and show JSON</button>
+          <button type="reset" id="btnReset">Clear</button>
+        </div>
+      </form>
+
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      <pre class="output" id="outForm"></pre>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    <p>PS05, Web &amp; Internet Technologies. Yuhta, group CS-1-26.</p>
+  </footer>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
